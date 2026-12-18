@@ -35,6 +35,52 @@ dialog{width:min(94vw,1150px);padding:0;border:none;border-radius:12px;backgroun
 @media(max-width:1080px){nav{font-size:.88rem;gap:12px}.scans{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:980px){nav{font-size:1rem;gap:22px}.qc{margin:0 0 18px}.scans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.qc dl{display:block}.qc dt{padding-bottom:3px}.qc dd{border:0;padding-top:0}.scans{gap:10px}.scan img{height:120px;padding:6px}.scan span,.scan small{margin:10px 9px 0}.scan small{font-size:.875rem}.viewerbar{flex-wrap:wrap}.viewerbar b{width:100%}.pane img{height:62dvh}}
+body{--blue:#364ccc;color:#121e3c;font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{background:#ffffffed;backdrop-filter:blur(16px);box-shadow:0 2px 20px #17286707}
+#home{background:radial-gradient(ellipse at 83% 65%,#eddcff 0,transparent 41%),linear-gradient(115deg,#fff 9%,#edf5ff 64%,#f2edff)}
+#home:after{opacity:.29}.portrait{box-shadow:0 20px 64px #3a38aa33}.portrait:before{border-color:#625ce6aa}.portrait:after{border-color:#8c71cc96}
+.intro h2{background:linear-gradient(98deg,#2559c1,#733dbf 65%);color:#334ac8;background-clip:text;-webkit-text-fill-color:transparent}
+.btn:not(.alt){background:linear-gradient(115deg,#2657cd,#5740ce);border-color:transparent;box-shadow:0 6px 18px #2b38b425}
+.btn,.channels a,.scan,.send{transition:transform .2s,box-shadow .2s,background-color .2s}
+.btn:hover,.send:hover{filter:brightness(1.1);transform:translateY(-2px)}
+:focus-visible{outline:3px solid #638aff;outline-offset:4px}
+section:nth-child(odd){background:#f6f8ff}
+summary:hover span,details[open]>summary span{color:var(--blue)}
+.jobs>details[open]{background:#f7f9ff;border-radius:14px;padding:0 18px 1px}.jobs>details[open]>summary{border-color:transparent}
+#projects .grid,#skills .grid{gap:24px}
+#projects article{position:relative;overflow:hidden;background:white;border:1px solid #dfe4f5;border-radius:18px;box-shadow:0 8px 30px #17265308}
+#projects article:before{content:"";display:block;position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#315fe0,#ab5acf)}
+#projects article+article:before{background:linear-gradient(90deg,#137b98,#41c5bf)}
+#projects article+article small{color:#0c7176}
+article h3{margin:14px 0 18px;font-size:clamp(1.4rem,2.3vw,1.9rem)}
+#skills .grid>div{border-left:3px solid #bdc7ff;padding-left:18px}#skills h3{margin:0 0 6px;font-size:1.18rem}
+.scan{border-radius:14px}.scan:hover{transform:translateY(-3px)}
+#contact{background:radial-gradient(ellipse at 95% 55%,#62255365,transparent 57%),radial-gradient(ellipse at 24% 0%,#2436688c,transparent 57%),linear-gradient(115deg,#0c1528,#12182b 48%,#241930);text-align:center;padding-bottom:30px}
+#contact .label{justify-content:center;color:#bcc9ff}#contact .label:before{display:none}
+#contact h2{margin-bottom:10px}#contact p{color:#c6cee1}.invite{max-width:560px;margin:auto}
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:38px auto 44px;max-width:1060px}
+.channels a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:28px 10px;background:#ffffff0a;border:1px solid #ffffff24;border-radius:19px;white-space:normal;text-decoration:none;box-shadow:inset 0 1px #fff1}
+.channels a:hover{transform:translateY(-4px);background:#ffffff14;border-color:#aaacff91}
+.channels i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#6862ff38;color:#bcc2ff;margin-bottom:7px}
+.channels a:nth-child(2) i{color:#ff99cd;background:#e8419b2e}.channels a:last-child i{color:#72e0fa;background:#199abb35}
+#contact svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.channels strong{font-size:1.15rem}.channels span{color:#c6cee1;overflow-wrap:anywhere;max-width:100%}
+#inquiry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:690px;margin:auto;text-align:left}
+#inquiry label{font-size:.94rem;font-weight:600;color:#ecedff}
+#inquiry input,#inquiry textarea{width:100%;border-radius:12px;border:1px solid #ffffff30;background:#ffffff0e;padding:15px 17px;color:#fff;font-family:inherit;font-size:1rem;font-weight:400;line-height:1.5;resize:vertical;margin-top:7px}
+#inquiry input::placeholder,#inquiry textarea::placeholder{color:#adb4c8;opacity:1}
+#inquiry :is(input,textarea):focus{outline:none;box-shadow:0 0 0 3px #8178ff40;border-color:#afa7ff}
+.wide{grid-column:1/-1}
+#inquiry button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0;border:none;font:600 1rem/1.4 Arial,sans-serif;color:white}
+#inquiry .send{gap:11px;background:linear-gradient(105deg,#5145de,#9134b3 55%,#cd216e);padding:17px;border-radius:12px;font-size:1.1rem}
+#inquiry .send svg{width:20px;height:20px}
+#inquiry .hint,#feedback{text-align:center;font-size:.94rem}
+#inquiry #copyText{background:none;text-decoration:underline;text-underline-offset:3px;padding:2px 4px;font-size:.94rem}
+#feedback:empty{display:none}
+.endline{border-top:1px solid #ffffff24;margin-top:50px;padding-top:25px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 26px;font-size:.94rem;color:#c2cbde}.endline span{margin-right:auto}.endline a{color:white}
+@media(max-width:860px){.channels{gap:10px}.channels span{font-size:.9rem}}
+@media(max-width:760px){.channels{grid-template-columns:1fr;max-width:510px;margin:26px auto 32px}.channels a{display:grid;grid-template-columns:48px minmax(0,1fr);text-align:left;gap:0 15px;padding:16px 18px;border-radius:14px}.channels i{grid-row:span 2;width:48px;height:48px;margin:0}.channels strong{font-size:1rem}.channels span{font-size:1rem}.endline span{width:100%}#inquiry{grid-template-columns:1fr;gap:14px;max-width:510px}.jobs>details[open]{padding-inline:10px}.intro h2{font-size:1.75rem}}
+@media(prefers-reduced-motion:reduce){.btn,.scan,.channels a,.send{transition:none;transform:none!important}}
 </style></head>
 <body><header><div class="wrap bar"><a href="#home" class="logo" aria-label="Syed Hamza Iltaf home"><svg viewBox="0 0 56 56" width="50"><path fill="#155cce" d="M28 0L53 14V42L28 56 3 42V14Z"/><path fill="none" stroke="white" stroke-width="3.4" d="M25 19H15V28H25V37H14M31 17V39M42 17V39M31 28H42"/></svg></a>
 <nav id="nav"><a href="#home" class="active">Home</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#documents">Documents</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a></nav>
@@ -101,7 +147,27 @@ dialog{width:min(94vw,1150px);padding:0;border:none;border-radius:12px;backgroun
 <div><h3>Software & data</h3><p>Aspen Plus, AutoCAD, Microsoft Office including Word, Excel, PowerPoint, Outlook, OneNote, basic SPSS and networking, data handling and technical reporting.</p></div>
 <div><h3>Languages</h3><p>Pashto (native), Urdu (proficient) and English (fluent).</p></div>
 <div><h3>Professional membership</h3><p>Pakistan Engineering Council (PEC) · Registered Chemical Engineer · CHEM/024882</p></div>
-</div></div></section></main><footer id="contact"><div class="wrap"><div class="label">Contact</div><h2>Get in touch</h2><p>Syed Hamza Iltaf · Riyadh, Saudi Arabia</p><div class="actions"><a href="tel:+966550581721">+966 55 058 1721</a><a href="mailto:syedhamzailtaf@gmail.com">syedhamzailtaf@gmail.com</a><a href="https://www.linkedin.com/in/engr-syed-hamza-iltaf/">LinkedIn</a></div></div></footer><dialog aria-labelledby="caption"><div class="viewerbar"><b id="caption"></b><button id="prev" aria-label="Previous document">Previous</button><button id="next">Next</button><button id="zoom">Zoom in</button><button id="closeDoc">Close</button></div><div class="pane"><img alt=""></div></dialog><script>const menu=document.querySelector('nav'), toggle=document.querySelector('header button');
+</div></div></section></main><footer id="contact"><div class="wrap">
+<div class="label">Contact</div><h2>Get in touch</h2>
+<p class="invite">For engineering opportunities, research collaborations or questions about my work, contact me directly.</p>
+<div class="channels">
+<a href="mailto:syedhamzailtaf@gmail.com"><i><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></i><strong>Email</strong><span>syedhamzailtaf@gmail.com</span></a>
+<a href="tel:+966550581721"><i><svg viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></i><strong>Phone</strong><span>+966 55 058 1721</span></a>
+<a href="https://github.com/SYEDHAMZAILTAF" rel="noopener" target="_blank"><i><svg viewBox="0 0 24 24"><path d="M9 21v-3c-4 1.5-4-2-6-2.5M15 21v-3.4c0-1-.2-1.6-.8-2.1 3.9-.5 6.3-2.3 6.3-6.2 0-1.5-.5-2.8-1.6-3.9.4-1.2.3-2.6-.2-3.6-1.4 0-3 .7-4.1 1.6a14 14 0 0 0-5.2 0C8 2.4 6.6 1.8 5.2 1.8c-.5 1-.6 2.4-.2 3.6A5.3 5.3 0 0 0 3.5 9.3c0 3.9 2.4 5.7 6.3 6.2-.6.5-.8 1.1-.8 2.1V21"/></svg></i><strong>GitHub</strong><span>@SYEDHAMZAILTAF</span></a>
+</div>
+<form id="inquiry" method="post" action="mailto:syedhamzailtaf@gmail.com" enctype="text/plain">
+<label>Name<input name="visitor" autocomplete="name" maxlength="90" required pattern=".*\S.*" placeholder="Your name"></label>
+<label>Email<input type="email" autocomplete="email" name="reply" maxlength="150" required placeholder="you@example.com"></label>
+<label class="wide">Subject<input name="topic" maxlength="140" required pattern=".*\S.*" placeholder="What would you like to discuss?"></label>
+<label class="wide">Message<textarea name="note" required rows="5" maxlength="1500" placeholder="Your message…"></textarea></label>
+<button class="wide send" type="submit">Send message <svg viewBox="0 0 24 24"><path d="m21 3-7 18-3-8-8-3 18-7Zm0 0L11 13"/></svg></button>
+<p class="wide hint">Review and send in your email app. <button type="button" id="copyText">Copy message</button></p>
+<p id="feedback" class="wide" role="status"></p>
+<textarea aria-label="Message to copy" id="manual" class="wide" rows="5" readonly hidden></textarea>
+</form>
+<div class="endline"><span>Syed Hamza Iltaf · Riyadh, Saudi Arabia</span><a href="https://www.linkedin.com/in/engr-syed-hamza-iltaf/" target="_blank" rel="noopener">LinkedIn</a><a href="#home">Back to top</a></div>
+</div></footer>
+<dialog aria-labelledby="caption"><div class="viewerbar"><b id="caption"></b><button id="prev" aria-label="Previous document">Previous</button><button id="next">Next</button><button id="zoom">Zoom in</button><button id="closeDoc">Close</button></div><div class="pane"><img alt=""></div></dialog><script>const menu=document.querySelector('nav'), toggle=document.querySelector('header button');
 function show(open){menu.classList.toggle('open',open);toggle.setAttribute('aria-expanded',open); toggle.textContent=open?'×':'☰'}
 toggle.onclick=()=>show(!menu.classList.contains('open'));
 document.addEventListener('click',e=>{if(!toggle.contains(e.target))show(false)});
@@ -125,4 +191,23 @@ viewer.querySelector('#next').onclick=()=>displayScan(position+1);
 viewer.querySelector('#closeDoc').onclick=()=>viewer.close();
 viewer.onkeydown=e=>{if(!pane.classList.contains('large')){if(e.key==='ArrowRight')displayScan(position+1);if(e.key==='ArrowLeft')displayScan(position-1)}};
 zoom.onclick=()=>{zoom.textContent=pane.classList.toggle('large')?'Fit page':'Zoom in'};
+
+const inquiry=document.querySelector('#inquiry'), feedback=document.querySelector('#feedback'),manual=document.querySelector('#manual');
+function prepareMessage(form){
+ const value=key=>form.elements.namedItem(key).value.trim();
+ const subject=value('topic'),body=value('note')+'\r\n\r\n'+value('visitor')+'\r\n'+value('reply');
+ return {text:'Subject: '+subject+'\r\n\r\n'+body,url:'mailto:syedhamzailtaf@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)};
+}
+inquiry.addEventListener('input',()=>{feedback.textContent='';manual.hidden=true;inquiry.elements.note.setCustomValidity('')});
+inquiry.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!inquiry.elements.note.value.trim()){inquiry.elements.note.setCustomValidity('Please enter a message.');inquiry.reportValidity();return}
+ feedback.textContent='Send the draft in your email app. If it didn’t open, copy your message and email syedhamzailtaf@gmail.com.';
+ window.location.href=prepareMessage(inquiry).url;
+});
+document.querySelector('#copyText').onclick=async()=>{
+ const message=prepareMessage(inquiry).text;
+ try{await navigator.clipboard.writeText(message);feedback.textContent='Copied. Paste your message into an email to syedhamzailtaf@gmail.com.'}
+ catch{manual.value=message;manual.hidden=false;manual.focus();manual.select();feedback.textContent='Select Copy, then paste the text into your email app.'}
+};
 </script></body></html>
