@@ -81,8 +81,34 @@ article h3{margin:14px 0 18px;font-size:clamp(1.4rem,2.3vw,1.9rem)}
 @media(max-width:860px){.channels{gap:10px}.channels span{font-size:.9rem}}
 @media(max-width:760px){.channels{grid-template-columns:1fr;max-width:510px;margin:26px auto 32px}.channels a{display:grid;grid-template-columns:48px minmax(0,1fr);text-align:left;gap:0 15px;padding:16px 18px;border-radius:14px}.channels i{grid-row:span 2;width:48px;height:48px;margin:0}.channels strong{font-size:1rem}.channels span{font-size:1rem}.endline span{width:100%}#inquiry{grid-template-columns:1fr;gap:14px;max-width:510px}.jobs>details[open]{padding-inline:10px}.intro h2{font-size:1.75rem}}
 @media(prefers-reduced-motion:reduce){.btn,.scan,.channels a,.send{transition:none;transform:none!important}}
+
+#welcome{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+#welcome.play{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 28% 28%,#253e79,transparent 58%),radial-gradient(ellipse at 90% 95%,#512256,transparent 62%),#0c152c;color:#fff;animation:welcome-out 2.45s both;cursor:pointer}
+#welcome:before{content:"";position:absolute;inset:0;background:radial-gradient(#c7dafa35 1px,transparent 1.5px) center/26px 26px;mask-image:radial-gradient(ellipse,transparent 23%,black);opacity:.55}
+#welcome svg{width:clamp(62px,8vw,94px);height:auto;filter:drop-shadow(0 0 23px #7486ff66);animation:welcome-rise .55s both}
+#welcome strong{font-size:clamp(1.6rem,9.4vw,5.25rem);letter-spacing:-.05em;line-height:1.14;margin:24px 0 16px;animation:welcome-rise .55s .15s both}
+#welcome i{height:3px;width:min(52vw,290px);background:linear-gradient(90deg,transparent,#63ceff,#b9a4ff,#ff84bd,transparent);animation:welcome-line .65s .32s both}
+#welcome span{font-size:clamp(1rem,4.7vw,1.7rem);letter-spacing:.11em;color:#d6e5ff;margin-top:16px;animation:welcome-rise .48s .49s both}
+@keyframes welcome-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes welcome-rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes welcome-out{0%,78%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+}
 </style></head>
-<body><header><div class="wrap bar"><a href="#home" class="logo" aria-label="Syed Hamza Iltaf home"><svg viewBox="0 0 56 56" width="50"><path fill="#155cce" d="M28 0L53 14V42L28 56 3 42V14Z"/><path fill="none" stroke="white" stroke-width="3.4" d="M25 19H15V28H25V37H14M31 17V39M42 17V39M31 28H42"/></svg></a>
+<body><div id="welcome" aria-hidden="true"><svg viewBox="0 0 56 56" width="76"><defs><linearGradient id="introTone" x2="1" y2="1"><stop stop-color="#54c5ff"/><stop offset=".52" stop-color="#5959e5"/><stop offset="1" stop-color="#c956ab"/></linearGradient></defs><path fill="url(#introTone)" d="M28 0L53 14V42L28 56 3 42V14Z"/><path fill="none" stroke="white" stroke-width="3.4" d="M25 19H15V28H25V37H14M31 17V39M42 17V39M31 28H42"/></svg><strong>Syed Hamza Iltaf</strong><i></i><span>Chemical Engineer</span></div><script>
+(()=>{
+ const panel=document.getElementById('welcome');
+ if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches){panel.remove();return}
+ const dismiss=()=>{panel.remove();window.removeEventListener('keydown',dismiss);window.removeEventListener('scroll',dismiss);window.removeEventListener('hashchange',dismiss)};
+ panel.onclick=dismiss;
+ panel.onanimationend=e=>{if(e.animationName==='welcome-out')dismiss()};
+ window.addEventListener('keydown',dismiss);
+ window.addEventListener('scroll',dismiss,{passive:true});
+ window.addEventListener('hashchange',dismiss);
+ setTimeout(dismiss,2700);
+ panel.classList.add('play');
+})();
+</script><header><div class="wrap bar"><a href="#home" class="logo" aria-label="Syed Hamza Iltaf home"><svg viewBox="0 0 56 56" width="50"><path fill="#155cce" d="M28 0L53 14V42L28 56 3 42V14Z"/><path fill="none" stroke="white" stroke-width="3.4" d="M25 19H15V28H25V37H14M31 17V39M42 17V39M31 28H42"/></svg></a>
 <nav id="nav"><a href="#home" class="active">Home</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#documents">Documents</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a></nav>
 <a class="btn" href="#contact">Get in touch</a><button aria-controls="nav" aria-expanded="false" aria-label="Toggle menu">☰</button></div></header>
 <main><section id="home"><div class="wrap hero"><div class="intro"><div class="label"><svg width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l3 2 4 .5 1 4 3 3-1 4 .3 4-4 2-2 3-4.3-1-4 1-2-3-4-2 .3-4-1-4 3-3 1-4L9 2Z"/><path stroke="white" stroke-width="2" fill="none" d="m7 11 3.5 3.5L17 8"/></svg>PEC Registered Engineer</div>
